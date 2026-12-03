@@ -19,6 +19,7 @@ jobs:
           cd Hunyuan3D-2 && git checkout 62a0badf7adc33ab1684568971c78cec7fc7c3e9
           pip install -q -r requirements.txt || true
           pip install -q pygltflib trimesh
+          pip install -q "transformers==4.46.3" "diffusers==0.31.0" || true
       - name: Generate
         run: python generate.py
       - uses: actions/upload-artifact@v4
