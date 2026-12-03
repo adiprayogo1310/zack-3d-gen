@@ -26,9 +26,13 @@ t0 = time.time()
 mesh = pipeline(image=image, num_inference_steps=20, guidance_scale=5.0, octree_resolution=256)[0]
 print("GEN done in", round(time.time()-t0), "s", flush=True)
 
-mesh = FloaterRemover()(mesh)
-mesh = DegenerateFaceRemover()(mesh)
-mesh = FaceReducer()(mesh, max_facenum=40000)
 os.makedirs("out", exist_ok=True)
+mesh.export("out/output.glb")   # raw export first, cleaner boleh gagal
+for cleaner in (FloaterRemover(), DegenerateFaceRemover(), FaceReducer()):
+    try:
+        mesh = cleaner(mesh) if not isinstance(cleaner, FaceReducer) else cleaner(mesh, max_facenum=40000)
+        print("cleaner ok:", type(cleaner).__name__, flush=True)
+    except Exception as e:
+        print("cleaner skipped:", type(cleaner).__name__, repr(e), flush=True)
 mesh.export("out/output.glb")
 print("GLB_OK", os.path.getsize("out/output.glb"), "bytes")
