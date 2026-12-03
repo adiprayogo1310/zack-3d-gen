@@ -16,8 +16,9 @@ if image.mode == "RGB":
     image = BackgroundRemover()(image)
 print("image:", image.size, image.mode)
 
+import torch
 pipeline = Hunyuan3DDiTFlowMatchingPipeline.from_pretrained(
-    "tencent/Hunyuan3D-2mini", device="cpu",
+    "tencent/Hunyuan3D-2mini", device="cpu", dtype=torch.float32,
     subfolder="hunyuan3d-dit-v2-mini", use_safetensors=False)
 print("MODEL_READY", flush=True)
 
